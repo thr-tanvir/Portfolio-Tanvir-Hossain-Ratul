@@ -1,0 +1,1101 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #121212; /* Dark theme background */
+    color: #ffffff;
+}
+
+/* Header Styles */
+header {
+    background-color: #1e1e1e;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Navigation Styles */
+nav {
+    background-color: #1a1a1a;
+    padding: 15px;
+    width: 100%;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap; /* Allow wrapping for smaller screens */
+}
+
+nav li {
+    margin: 10px 15px; /* Add more space for smaller screens */
+}
+
+nav a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.2rem;
+    position: relative;
+    padding: 10px 15px;
+    transition: color 0.3s ease;
+}
+
+/* Neon effect on hover */
+nav a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #03a9f4;
+    transform: translateX(-50%);
+    transition: all 0.3s;
+    opacity: 0;
+    box-shadow: 0 0 10px #03a9f4, 0 0 20px #03a9f4;
+}
+
+nav a:hover::after {
+    opacity: 1;
+    height: 4px;
+}
+
+/* Header content styles */
+.header-content h1 {
+    font-size: 3rem;
+    color: #ffffff;
+    text-shadow: 0 0 5px #03a9f4, 0 0 10px #03a9f4, 0 0 15px #03a9f4;
+    margin: 0;
+    padding-top: 20px;
+}
+
+.header-content p {
+    font-size: 1.5rem;
+    color: #ffffff;
+    text-shadow: 0 0 5px #03a9f4, 0 0 10px #03a9f4;
+    margin: 10px 0 0;
+}
+
+/* Media Queries for Responsive Design */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: row; /* Stack nav links vertically on smaller screens */
+        padding: 0;
+    }
+
+    nav a {
+        font-size: 1.1rem;
+        padding: 10px;
+    }
+
+    .header-content h1 {
+        font-size: 2.5rem; /* Reduce font size for smaller screens */
+    }
+
+    .header-content p {
+        font-size: 1.3rem; /* Adjust font size */
+    }
+}
+
+@media (max-width: 480px) {
+    nav ul {
+        flex-direction: column;
+        padding: 0;
+    }
+
+    nav a {
+        font-size: 1rem; /* Smaller font for mobile */
+        padding: 8px;
+    }
+
+    .header-content h1 {
+        font-size: 2rem; /* Further reduce font size for mobile */
+    }
+
+    .header-content p {
+        font-size: 1.2rem;
+    }
+}
+
+
+.hero {
+    padding: 50px 20px;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.text-content {
+    flex: 1;
+    margin-right: 20px;
+}
+
+.text-content h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.text-content p {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.profile-pic-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.tool-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-right: 20px;
+}
+
+.profile-pic {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 5px solid #00ffcc;
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    object-fit: cover;
+}
+
+.profile-pic:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(0, 255, 204, 1);
+}
+
+.tool-icon {
+    width: 40px;
+    height: auto;
+    border-radius: 50%;
+    transition: transform 0.3s;
+}
+
+.tool-icon:hover {
+    transform: scale(1.1);
+}
+
+.social-icons {
+    margin-top: 30px;
+  }
+  
+  .social-icon {
+    position: relative;
+    display: inline-block;
+    margin: 0 10px;
+  }
+  
+  .social-icon img {
+    width: 40px; /* Icon size */
+    height: 40px;
+    border-radius: 50%; /* Makes the icon rounded */
+    transition: 0.3s ease;
+    box-shadow: 0px 0px 15px #00ffff, 0px 0px 30px #00ffff; /* Persistent neon glow effect */
+  }
+  
+  /* Hover effect: Changes icon color */
+  .social-icon:hover img {
+    filter: brightness(150%);
+    box-shadow: 0px 0px 15px #ff00ff, 0px 0px 30px #ff00ff; /* Change glow color on hover */
+  }
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+    padding-bottom: 50px;
+}
+
+/* General Button Style (Used for View My Work, etc.) */
+.btn {
+  display: inline-block;
+  background-color: transparent;
+  color: #00ffcc;
+  border: 2px solid #00ffcc;
+  padding: 10px 25px;
+  font-size: 1.1em;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+}
+
+.btn:hover {
+  background-color: #00ffcc;
+  color: #121212;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 1), 0 0 25px rgba(0, 255, 204, 0.8);
+}
+
+/* View Work Button Animation Delay (optional, keeps timing smooth) */
+.view-work-button.animate-in-left {
+  animation-delay: 0.4s;
+}
+
+
+
+/* Animation styles */
+@keyframes slideInLeft {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutLeft {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(-100%); opacity: 0; }
+}
+
+@keyframes slideOutRight {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+.welcome-text, .hello-text, .view-work-button, .social-icons, .tool-icons, .profile-pic {
+    opacity: 0;
+}
+
+.animate-in-left { animation: slideInLeft 0.6s forwards; }
+.animate-in-right { animation: slideInRight 0.6s forwards; }
+.animate-out-left { animation: slideOutLeft 0.6s forwards; }
+.animate-out-right { animation: slideOutRight 0.6s forwards; }
+
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .text-content {
+        margin-right: 0;
+        margin-bottom: 30px;
+    }
+
+    .text-content h2 {
+        font-size: 28px;
+    }
+
+    .text-content p {
+        font-size: 18px;
+    }
+
+    .profile-pic {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .text-content h2 {
+        font-size: 24px;
+    }
+
+    .text-content p {
+        font-size: 16px;
+    }
+
+    .profile-pic {
+        width: 150px;
+        height: 150px;
+    }
+
+    .tool-icon {
+        width: 30px; /* Smaller size for mobile */
+    }
+}
+
+
+/* About Section Styles */
+.about-section {
+    background-color: #121212; /* Dark theme background */
+    padding: 50px 0;
+    opacity: 0; /* Initial state for fade-in animation */
+    transition: opacity 1s ease-out;
+}
+
+/* Scroll-based Animation for About Section */
+.about-section.scroll-in {
+    opacity: 1; /* Fade-in effect when scrolled into view */
+    transition: opacity 1s ease-out;
+}
+
+/* About Content Styling */
+.about-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    color: #f5f5f5;
+}
+
+/* About Header Styling */
+.about-header {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #f5f5f5;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+/* Neon Light Effect for About Header */
+.about-header:after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #0ff; /* Neon cyan color */
+    box-shadow: 0 0 10px #0ff, 0 0 30px #0ff, 0 0 50px #0ff;
+    animation: neon-flicker 1.5s infinite alternate;
+}
+
+/* Flicker Animation for Neon Effect */
+@keyframes neon-flicker {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.5;
+    }
+}
+
+/* Paragraph Styling */
+.about-paragraph {
+    opacity: 0; /* Initially hidden */
+    transform: translateX(50px); /* Slide-in effect from the right */
+    transition: opacity 1s ease-out, transform 1s ease-out;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #dcdcdc;
+    margin-bottom: 20px;
+}
+
+/* Slide-In Left for Even Paragraphs */
+.about-paragraph.slide-in-left {
+    transform: translateX(-50px); /* Slide-in from the left */
+}
+
+/* Slide-In Right for Odd Paragraphs */
+.about-paragraph.slide-in-right {
+    transform: translateX(50px); /* Slide-in from the right */
+}
+
+/* Paragraphs become visible and reset position when scrolled into view */
+.about-paragraph.slide-in-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Media Query for Smaller Screens */
+@media screen and (max-width: 768px) {
+    .about-header {
+        font-size: 2rem; /* Smaller font size for the header */
+    }
+
+    .about-paragraph {
+        font-size: 1rem; /* Smaller text for paragraphs */
+    }
+
+    .about-content {
+        padding: 10px;
+    }
+}
+
+
+
+/* Services Section */
+.services {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+/* Services Heading with Neon Line Underneath */
+.services-heading {
+    font-size: 3em;
+    color: #ffffff; /* White text */
+    position: relative;
+    margin: 0;
+    padding-top: 20px;
+    text-align: center;
+}
+
+/* Neon Line under Heading */
+.services-heading::after {
+    content: '';
+    display: block;
+    width: 40%;
+    height: 3px;
+    background-color: #03a9f4; /* Neon blue color */
+    margin: 10px auto 0;
+    box-shadow: 0 0 5px #03a9f4, 0 0 15px #03a9f4, 0 0 25px #03a9f4; /* Neon glow effect */
+}
+
+/* Service Container */
+.service-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* Service Card Styles */
+.service-card {
+    padding: 20px;
+    text-align: center;
+    width: 45%;
+    margin: 20px 0;
+    border: 2px solid #03a9f4;
+    border-radius: 8px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: transform 0.5s ease, opacity 0.5s ease; /* Adjusted to 0.5s */
+    will-change: transform, opacity; /* Optimize performance */
+}
+.service-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+/* Service Card Text */
+.service-card p {
+    font-size: 1rem;
+    color: #bbbbbb;
+}
+
+/* Detailed Description Hidden */
+.service-detail {
+    display: none;
+    color: #ffffff;
+    font-size: 0.9rem;
+    margin-top: 15px;
+    padding: 10px;
+    border-top: 1px solid #03a9f4;
+}
+
+/* Icon Style */
+.service-icon {
+    font-size: 3rem;
+    color: #03a9f4; /* Neon blue color for icons */
+    margin-bottom: 10px;
+}
+
+/* Read More Button */
+.read-more {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    color: #ffffff;
+    background-color: #03a9f4;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.read-more:hover {
+    background-color: #0288d1;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .service-card {
+        width: 100%;
+        margin: 0 auto 20px;
+    }
+}
+
+/* Animation for Service Cards */
+.service-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Delay for Staggered Animation */
+.service-card:nth-child(1) {
+    transition-delay: 0.1s;
+}
+.service-card:nth-child(2) {
+    transition-delay: 0.2s;
+}
+.service-card:nth-child(3) {
+    transition-delay: 0.3s;
+}
+.service-card:nth-child(4) {
+    transition-delay: 0.4s;
+}
+.service-card:nth-child(5) {
+    transition-delay: 0.5s;
+}
+
+/* Line under "Read More" */
+.service-card .read-more {
+    margin-top: 15px;
+    display: inline-block;
+    border-top: 2px solid #03a9f4; /* Neon line for each card */
+    padding-top: 8px;
+}
+
+/* Add active read-more content transition */
+.read-more-content {
+    display: none;
+    margin-top: 10px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    border-top: 1px solid #03a9f4;
+    padding: 10px;
+}
+
+.read-more-content.open {
+    display: block;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+
+
+/* Skills Section */
+.skills {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+/* Skills Heading */
+.skills-heading {
+    font-size: 3em;
+    color: #ffffff; /* White text */
+    position: relative;
+    margin: 0;
+    padding-top: 20px;
+    text-align: center;
+    margin-bottom: 40px; /* Increased space below 'Skills' */
+}
+
+/* Neon Line under 'Skills' Heading */
+.skills-heading::after {
+    content: '';
+    display: block; /* Make it a block element */
+    width: 35%; /* Shorter neon line (adjust as needed) */
+    height: 3px;
+    background-color: #03a9f4; /* Neon blue color */
+    margin: 10px auto 0;
+    box-shadow: 0 0 5px #03a9f4, 0 0 15px #03a9f4, 0 0 25px #03a9f4; /* Neon glow effect */
+}
+
+/* Skills Category */
+.skills-category {
+    margin-bottom: 60px; /* Increased space between categories */
+}
+
+/* Increase Font Size for 'Technical Skills' and 'Soft Skills' */
+.skills-category h3 {
+    font-size: 2.2rem; /* Slightly larger size for better readability */
+    color: #ffffff;
+    margin-bottom: 20px; /* Space below the headings */
+}
+
+/* Skills Grid - Flexbox Layout for Two Boxes in a Row */
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping of skill cards */
+    justify-content: center; /* Center cards in each row */
+    gap: 20px; /* Add space between cards */
+}
+
+/* Skill Card Styles */
+.skill-card {
+    padding: 20px;
+    text-align: center;
+    width: 48%; /* Set width to 48% to allow two cards per row */
+    margin: 20px 0;
+    border: 2px solid #03a9f4;
+    border-radius: 8px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    will-change: transform, opacity;
+}
+
+/* Skill Card Heading */
+.skill-card h4 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+/* Skill Card Text */
+.skill-card p {
+    font-size: 1rem;
+    color: #bbbbbb;
+}
+
+/* Skill Card Icons */
+.skill-icon {
+    font-size: 3rem;
+    color: #03a9f4; /* Neon blue color for icons */
+    margin-bottom: 10px;
+}
+
+/* Remove extra line effects (Neon border and center lines) */
+.skills-border {
+    display: none; /* Hide extra line effects */
+}
+
+/* Responsive Adjustments for Small Screens */
+@media (max-width: 768px) {
+    .skill-card {
+        width: 100%; /* Make the cards full width on smaller screens */
+        margin: 0 auto 20px;
+    }
+}
+
+/* Animation for Skill Cards */
+.skill-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Delay for Staggered Animation */
+.skill-card:nth-child(1) {
+    transition-delay: 0.1s;
+}
+.skill-card:nth-child(2) {
+    transition-delay: 0.2s;
+}
+.skill-card:nth-child(3) {
+    transition-delay: 0.3s;
+}
+.skill-card:nth-child(4) {
+    transition-delay: 0.4s;
+}
+.skill-card:nth-child(5) {
+    transition-delay: 0.5s;
+}
+.skill-card:nth-child(6) {
+    transition-delay: 0.6s;
+}
+
+
+
+/* General Styling */
+.projects {
+    padding: 50px 20px;
+    color: #ffffff;
+    text-align: center;
+    opacity: 0; /* Initially hidden */
+    transition: opacity 0.5s ease-in-out;
+}
+
+.projects.visible {
+    opacity: 1; /* Becomes visible */
+}
+
+.projects h2 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: #ffffff;
+    position: relative;
+}
+
+.projects h2::after {
+    content: '';
+    display: block;
+    width: 50%;
+    height: 3px;
+    background-color: #03a9f4;
+    margin: 10px auto;
+    box-shadow: 0 0 5px #03a9f4, 0 0 15px #03a9f4, 0 0 25px #03a9f4;
+}
+
+/* Tabs */
+.project-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.project-tabs .tab {
+    background-color: #111;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(3, 169, 244, 0.5);
+}
+
+.project-tabs .tab.active {
+    background-color: #03a9f4;
+}
+
+/* Carousel */
+.project-carousel {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.project-cards {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 300%; /* To accommodate 3 items visible at once */
+}
+
+/* Project Card */
+.project-card {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 8px; /* Reduced padding */
+    border-radius: 12px;
+    width: calc(100% / 8 - 20px); /* Adjusted to 8 items per row */
+    margin: 0 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease-in-out;
+}
+
+.project-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 8px; /* Reduced margin */
+}
+
+/* Carousel Button Styling */
+.carousel-btn {
+    background-color: transparent;
+    border: 2px solid #03a9f4;
+    color: #03a9f4;
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s, color 0.3s;
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Left and Right Button Positions */
+.carousel-btn.prev {
+    left: 10px;
+}
+
+.carousel-btn.next {
+    right: 10px;
+}
+
+/* Media Query for PC View (Extra Small) */
+@media (min-width: 768px) {  /* Targeting larger screens */
+    .project-card.business-card,
+    .project-card.flyer {
+        width: calc(100% / 10 - 20px); /* Reduced width to 10 items per row */
+        padding: 5px; /* Smaller padding */
+    }
+}
+
+/* Media Query for Mobile View (if needed) */
+@media (max-width: 767px) {
+    .project-card.business-card,
+    .project-card.flyer {
+        width: calc(100% / 3 - 20px); /* Keep 3 items visible for smaller screens */
+    }
+}
+
+
+/* === CONTACT SECTION (namespaced) === */
+.contact-section {
+  background-color: #121212;
+  padding: 60px 20px;
+  text-align: center;
+  border-top: 1px solid rgba(0, 255, 204, 0.12);
+}
+
+/* Heading */
+.contact-section__heading {
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin-bottom: 30px;
+  text-shadow: 0 0 10px #00ffcc;
+}
+
+/* Form container */
+.contact-section__form-wrap {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 22px;
+  background-color: #1a1a1a;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Inputs and textarea scoped to contact section only */
+.contact-section__input,
+.contact-section__textarea {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #00ffcc;
+  border-radius: 8px;
+  background-color: #121212;
+  color: #ffffff;
+  font-size: 1.05rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.12s ease;
+  box-sizing: border-box;
+}
+
+/* Focus state (scoped) */
+.contact-section__input:focus,
+.contact-section__textarea:focus {
+  border-color: #00cc99;
+  box-shadow: 0 0 10px rgba(0, 255, 204, 0.35);
+  outline: none;
+}
+
+/* Contact Section Button Only */
+.contact-btn {
+  background-color: #00ffcc;
+  color: #121212;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s;
+  box-shadow: 0 0 5px rgba(0, 255, 204, 0.5), 0 0 10px rgba(0, 255, 204, 0.3), 0 0 15px rgba(0, 255, 204, 0.2);
+}
+
+.contact-btn:hover {
+  background-color: #00cc99;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 1), 0 0 20px rgba(0, 255, 204, 0.8), 0 0 25px rgba(0, 255, 204, 0.5);
+}
+
+
+/* Status message (scoped) */
+.contact-section__status {
+  margin-top: 12px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #00ffcc;
+  text-shadow: 0 0 8px #00ffcc;
+  display: none; /* shown by JS */
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+/* When visible add class .is-visible via JS */
+.contact-section__status.is-visible {
+  display: block;
+  opacity: 1;
+}
+
+/* Small-screen tweaks */
+@media (max-width: 600px) {
+  .contact-section {
+    padding: 40px 14px;
+  }
+  .contact-section__heading {
+    font-size: 2rem;
+  }
+  .contact-section__form-wrap {
+    padding: 16px;
+  }
+  .contact-section__btn {
+    width: 100%;
+    padding: 12px;
+  }
+  .contact-section__input,
+  .contact-section__textarea {
+    padding: 12px;
+    font-size: 1rem;
+  }
+}
+
+/* Optional: remove animations that could be global conflicts.
+   If you previously used @keyframes glow with the same name elsewhere,
+   rename it to contact-section--glow to avoid collisions. */
+@keyframes contact-section--glow {
+  from { box-shadow: 0 0 4px rgba(0,255,204,0.25); }
+  to   { box-shadow: 0 0 18px rgba(0,255,204,0.9); }
+}
+
+
+
+/* FAQ Section Styles */
+.faq {
+    padding: 50px 0;
+    background-color: #121212; /* Dark background */
+}
+
+.faq h2 {
+    text-align: center;
+    padding-bottom: 20px;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #ffffff; /* White text for the section title */
+}
+
+/* Center and stack the FAQ questions */
+.faq-question {
+    cursor: pointer;
+    padding: 20px; /* Increased padding for better spacing */
+    margin: 10px auto; /* Center the question box */
+    width: 60%; /* Adjust width as needed */
+    border: 1px solid #2196F3; /* Border for questions */
+    background-color: #121212; /* Dark background for questions */
+    color: #ffffff; /* White text for questions */
+    text-align: center; /* Center text within the question box */
+    transition: all 0.3s; /* Transition for hover effects */
+    box-shadow: 0 0 20px rgba(33, 150, 243, 0.8); /* Neon light effect */
+    font-size: 1.5rem; /* Increased font size for questions */
+    display: flex; /* Use flex to align items */
+    justify-content: center; /* Center contents horizontally */
+}
+
+/* Neon effect on hover */
+.faq-question:hover {
+    border-color: #03a9f4; /* Change border color on hover */
+    background-color: rgba(33, 150, 243, 0.1); /* Lighten background on hover */
+    box-shadow: 0 0 30px rgba(33, 150, 243, 1), 0 0 40px rgba(33, 150, 243, 0.5); /* Enhance neon effect */
+}
+
+/* FAQ Answer Styles */
+.faq-answer {
+    display: none; /* Initially hidden */
+    padding: 35px; /* Increased padding for better spacing */
+    background-color: #333; /* Darker background for answers */
+    color: #ffffff; /* White text for answers */
+    border-left: 4px solid #2196F3; /* Left border for answers */
+    margin: 10px auto; /* Center the answer box */
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); /* Slightly stronger shadow */
+    transition: all 0.3s ease; /* Transition for smooth appearance */
+    opacity: 0; /* Start with opacity 0 for fade effect */
+    transform: translateY(-10px); /* Slightly lift the answer up when revealed */
+    text-align: center; /* Center text within the answer box */
+    width: 60%; /* Match width of questions */
+}
+
+/* When visible, display the FAQ answer */
+.faq-answer.visible {
+    display: block; /* Show the answer */
+    opacity: 1; /* Full opacity for smooth visibility */
+    transform: translateY(0); /* Move back to original position */
+}
+
+/* Optional: Add a hover effect to answers */
+.faq-answer:hover {
+    background-color: #121212; /* Slightly lighter background on hover */
+    border-left: 4px solid #03a9f4; /* Change border color on hover */
+}
+
+
+
+/* Footer Styles */
+.footer {
+    background-color: #111; /* Dark theme background */
+    color: #fff; /* Footer text color */
+    padding: 20px 0;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-content p {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* Social Icons */
+.social-icons2 {
+    display: flex;
+    gap: 15px; /* Space between icons */
+    margin-top: 20px;
+}
+
+.footer-social-icon img {
+    width: 40px; /* Icon size */
+    height: 40px;
+    border-radius: 50%; /* Makes the icon circular */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0px 0px 15px #00ffff, 0px 0px 30px #00ffff; /* Neon glow */
+}
+
+.footer-social-icon img:hover {
+    transform: scale(1.2); /* Slight zoom effect */
+    box-shadow: 0px 0px 15px #ff00ff, 0px 0px 30px #ff00ff; /* Change glow color */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .footer-content {
+        padding: 0 20px; /* Add padding for smaller screens */
+    }
+
+    .footer-content p {
+        font-size: 12px;
+    }
+
+    .footer-social-icon img {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .social-icons {
+        flex-direction: column; /* Stack icons vertically */
+        gap: 10px;
+    }
+}
